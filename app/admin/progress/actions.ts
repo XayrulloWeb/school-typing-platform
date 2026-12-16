@@ -6,10 +6,9 @@ import { requireSuperAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { syncStudentProgress } from "@/lib/student-progress";
 
-export async function verifyTypingRecord(formData: FormData) {
+export async function verifyTypingRecord(userId: string, formData: FormData) {
   const session = await requireSuperAdmin();
   if (!session) return;
-  const userId = String(formData.get("userId") ?? "");
   const wpm = Math.round(Number(formData.get("wpm")));
   const duration = Math.round(Number(formData.get("duration")));
   const language = String(formData.get("language") ?? "");
